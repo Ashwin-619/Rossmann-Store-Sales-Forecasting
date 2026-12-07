@@ -6,7 +6,7 @@
 [![XGBoost](https://img.shields.io/badge/XGBoost-3.2-111111?style=for-the-badge&logo=xgboost&logoColor=white)](https://xgboost.readthedocs.io/)
 [![SQLite](https://img.shields.io/badge/SQLite-3-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
 
-An end-to-end enterprise Machine Learning system for predicting daily sales and customer traffic across 1,100+ Rossmann store locations. Built with a sequential **Two-Stage XGBoost Model Architecture**, dynamic **Feature Engineering Pipeline**, a high-performance **FastAPI** backend, and an interactive **Streamlit** dashboard.
+An end-to-end enterprise Machine Learning system for predicting daily sales and customer traffic across 1,100+ Rossmann store locations. Built with a sequential **Two-Stage XGBoost Model Architecture**, dynamic **Feature Engineering Pipeline**, a high-performance **FastAPI** backend, and an interactive **Streamlit** frontend.
 
 ---
 
