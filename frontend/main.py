@@ -70,6 +70,7 @@ with tab1:
                 prediction = response.json()
                 st.success(f"Predicted Sales: {prediction.get('predictions_for_Sales')}")
                 st.success(f"Predicted Customers: {prediction.get('predictions_for_Customers')}")
+                st.success(f"Latency: {prediction.get('latency_ms'):.2f} ms")
             else:
                 st.error(f"Error in prediction request (Status Code: {response.status_code}).")
         except requests.exceptions.ConnectionError:

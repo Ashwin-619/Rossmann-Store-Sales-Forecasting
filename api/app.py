@@ -7,7 +7,7 @@ from src.schema.input_data import InputFeatures, InsertData
 from src.inference.predictor import TwoStageModelPipeline
 from src.database.storing_data import save_inference_data
 from src.database.inference_to_main import inference_to_main
-
+import time
 
 import os
 import urllib.request
@@ -47,6 +47,9 @@ def home():
 @app.post('/predict')
 def predict(data: InputFeatures):
     # Step A: Transform raw payload into 1-row feature DataFrame
+    
+    start_time = time.perf_counter()
+
     features_df = feature_pipeline.transform(data)
 
     # Step B: Run sequential inference (Customer Model -> Sales Model)
@@ -60,12 +63,14 @@ def predict(data: InputFeatures):
         predicted_sales=results['predicted_sales'],
         date=data.Date.isoformat()
     )
-
+    end_time = time.perf_counter()
+    latency_ms = (end_time - start_time) * 1000
     # Step C: Return clean JSON payload
     return {
         "predictions_for_Sales": results['predicted_sales'],
         "predictions_for_Customers": results['predicted_customers'],
-        "input" : features_df.to_dict(orient="records")[0]  # Return the input features for reference
+        "input" : features_df.to_dict(orient="records")[0], # Return the input features for reference
+        "latency_ms": latency_ms  # Include latency in the response
     }
 
 @app.post('/insert_data')
